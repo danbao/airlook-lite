@@ -19,6 +19,14 @@
 - **按协议实现并经本地回环测试覆盖**：UDP `8032` Format 2 / Format 3、TCP `7060`。
 - **关于固件升级**：本应用不提供也不支持固件刷写或 OTA 升级（参见 [协议说明](docs/PROTOCOL.md) 中的风险提示）。
 
+## 下载安装与自动发版
+
+- **直接下载安装包**：前往 [GitHub Releases](https://github.com/danbao/airlook-lite/releases) 下载对应版本的 APK 及 `SHA256SUMS.txt`。
+- **自动发版工作流**（[release.yml](.github/workflows/release.yml)）：推送 `v*` 标签（例如 `git tag v1.0.0 && git push origin v1.0.0`）或在 Actions 页面手动触发时，自动执行单测、Lint、零 `.so` 校验、`apksigner verify` 签名验证并发布到 GitHub Releases。
+- **发布签名策略**：
+  - 若在仓库 Secrets 配置了 `KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`，自动构建并发布固定证书签名的 `airlook-lite-vX.Y.Z-release.apk`（后续版本可直接覆盖升级）；
+  - 未配置上述 Secrets 时，自动回退发布可直接安装的 `airlook-lite-vX.Y.Z-debug.apk`。
+
 ## 构建与测试
 
 环境要求：JDK 17+、Android SDK（`compileSdk 35`、`minSdk 24`）。
