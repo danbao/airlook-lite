@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirLook Lite</string>
+    <string name="home_subtitle">零广告精简版 · 可视采耳</string>
+    <string name="status_disconnected">未连接采耳设备</string>
+    <string name="status_connected">已连接采耳设备</string>
+    <string name="btn_enter_camera">进入可视画面</string>
+    <string name="btn_force_preview">强制尝试连接预览（非标准固件可用）</string>
+    <string name="btn_ble_connect">蓝牙快连</string>
+    <string name="btn_wifi_settings">Wi-Fi 设置</string>
+    <string name="btn_gallery">本地相册</string>
+    <string name="gallery_title">本地相册</string>
+    <string name="gallery_empty">暂无拍照或录像</string>
+</resources>
